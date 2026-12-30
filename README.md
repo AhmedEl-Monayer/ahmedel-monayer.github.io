@@ -9,9 +9,9 @@
 [![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-deployed-222?style=flat-square&logo=githubpages&logoColor=white)](https://pages.github.com/)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-open-9c432b?style=flat-square)](https://tyloor2010.github.io/elmonayer-portfolio/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-open-9c432b?style=flat-square)](https://ahmedel-monayer.github.io/el-monayer-portfolio/)
 
-[Live Site](https://tyloor2010.github.io/elmonayer-portfolio/) · [Projects](#selected-projects) · [Certifications](#honors--certifications) · [Architecture](#architecture--deployment) · [Credits](#designed--engineered-by)
+[Live Site](https://ahmedel-monayer.github.io/el-monayer-portfolio/) · [Projects](#selected-projects) · [Certifications](#honors--certifications) · [Architecture](#architecture--deployment) · [Credits](#designed--engineered-by)
 
 <img src="public/media/c3007483-5388-4b24-bc35-772d0d2775f2/portfolio-portrait.jpeg" alt="Ahmed Mohamed Salah El-Monayer portfolio portrait" width="720" />
 

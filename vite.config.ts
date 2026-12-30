@@ -7,4 +7,7 @@ export default defineConfig({
   base: "/elmonayer-portfolio/",
   plugins: [tanstackRouter({ target: "react" }), react(), tailwindcss()],
   resolve: { tsconfigPaths: true },
+  server: {
+    allowedHosts: ["13512889-0a9e-4590-93b3-6d4dbfde2f72--5173.northcentralus.adcproxy.io"],
+  },
 });
