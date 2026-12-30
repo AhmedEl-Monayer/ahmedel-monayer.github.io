@@ -13,7 +13,7 @@ import certificateNasaTeam from "../assets/certificate-nasa-team.asset.json";
 
 export type PortfolioLanguage = "en" | "ar";
 export type ProjectCategory = "space" | "research" | "github";
-export type CertificateCategory = "nasa" | "cyber" | "isef" | "leadership";
+export type CertificateCategory = "nasa" | "cyber" | "isef" | "leadership" | "engineering";
 export type LocalizedText = Record<PortfolioLanguage, string>;
 
 export interface PortfolioProject {
@@ -33,6 +33,7 @@ export interface PortfolioCertificate {
   id: string;
   category: CertificateCategory;
   image: string;
+  href?: string;
   title: LocalizedText;
   issuer: LocalizedText;
 }
@@ -115,6 +116,7 @@ export const portfolioCopy = {
       cyber: "Cybersecurity",
       isef: "ISEF",
       leadership: "Leadership",
+      engineering: "Engineering",
     },
     viewCertificate: "View credential",
     closeDialog: "Close certificate preview",
@@ -263,6 +265,7 @@ export const portfolioCopy = {
       cyber: "الأمن السيبراني",
       isef: "ISEF",
       leadership: "القيادة والتدريب",
+      engineering: "الهندسة",
     },
     viewCertificate: "عرض الشهادة",
     closeDialog: "إغلاق معاينة الشهادة",
@@ -545,6 +548,28 @@ export const portfolioCertificates: PortfolioCertificate[] = [
       ar: "المركز الاستكشافي للعلوم والتكنولوجيا",
     },
   },
+  {
+    id: "maintenance-engineer-responsibilities",
+    category: "engineering",
+    image: "https://drive.google.com/thumbnail?id=1dWXrT-qAcCs2BO_aa7TE40vE999YOEnd&sz=w1200",
+    href: "https://drive.google.com/file/d/1dWXrT-qAcCs2BO_aa7TE40vE999YOEnd/view?usp=drive_link",
+    title: {
+      en: "Maintenance Engineer Responsibilities",
+      ar: "مسؤوليات مهندس الصيانة",
+    },
+    issuer: { en: "Mithaq", ar: "ميثاق" },
+  },
+  {
+    id: "lean-manufacturing-flexsim",
+    category: "engineering",
+    image: "https://drive.google.com/thumbnail?id=1gA2FJw3wQz4PxG3ssWBIPZ9acqOQDqym&sz=w1200",
+    href: "https://drive.google.com/file/d/1gA2FJw3wQz4PxG3ssWBIPZ9acqOQDqym/view?usp=drive_link",
+    title: {
+      en: "Lean Manufacturing using FlexSim",
+      ar: "التصنيع الرشيق باستخدام FlexSim",
+    },
+    issuer: { en: "Mithaq", ar: "ميثاق" },
+  },
 ];
 
 export const portfolioHighlights = [
@@ -569,4 +594,5 @@ export const certificateFilters: Array<CertificateCategory | "all"> = [
   "cyber",
   "isef",
   "leadership",
+  "engineering",
 ];

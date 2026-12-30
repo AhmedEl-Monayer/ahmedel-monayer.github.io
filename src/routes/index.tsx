@@ -549,11 +549,18 @@ function Index() {
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {visibleCertificates.map((certificate) => (
-                <button
+                <a
                   className="certificate-card editorial-panel focus-ring group overflow-hidden text-start transition hover:border-accent"
                   key={certificate.id}
-                  type="button"
-                  onClick={() => setSelectedCertificate(certificate.id)}
+                  href={certificate.href ?? "#certificates"}
+                  target={certificate.href ? "_blank" : undefined}
+                  rel={certificate.href ? "noreferrer" : undefined}
+                  onClick={(event) => {
+                    if (!certificate.href) {
+                      event.preventDefault();
+                      setSelectedCertificate(certificate.id);
+                    }
+                  }}
                   aria-label={`${copy.viewCertificate}: ${certificate.title[language]}`}
                 >
                   <div className="certificate-image overflow-hidden">
@@ -570,7 +577,7 @@ function Index() {
                       {certificate.issuer[language]}
                     </p>
                   </div>
-                </button>
+                </a>
               ))}
             </div>
           </section>
