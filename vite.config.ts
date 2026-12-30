@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/elmonayer-portfolio/",
+  base: "/el-monayer-portfolio/",
   plugins: [tanstackRouter({ target: "react" }), react(), tailwindcss()],
   resolve: { tsconfigPaths: true },
   server: {
