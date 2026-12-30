@@ -51,11 +51,11 @@ Fourteen image files ship with the repository: five project images, seven certif
 flowchart LR
   A["React SPA<br/>TanStack Router"] --> B["Portfolio data<br/>src/lib + asset descriptors"]
   B --> C["Local media<br/>public/media/"]
-  A --> D["Vite static build<br/>base: /elmonayer-portfolio/"]
+  A --> D["Vite static build<br/>base: /el-monayer-portfolio/"]
   C --> D
   D --> E["dist/index.html + dist/404.html"]
   E --> F["GitHub Actions<br/>.github/workflows/deploy.yml"]
-  F --> G["GitHub Pages<br/>tyloor2010.github.io/elmonayer-portfolio"]
+  F --> G["GitHub Pages<br/>ahmedel-monayer.github.io/el-monayer-portfolio"]
 ```
 
 The workflow builds on pushes to `main` and publishes the generated `dist/` directory through GitHub Pages Actions. The Vite base path matches the repository subpath; the build script also copies `index.html` to `404.html` so the static host can return the SPA shell for unmatched paths.
