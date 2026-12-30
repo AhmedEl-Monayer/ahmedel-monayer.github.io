@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [language, setLanguage] = useState<PortfolioLanguage>("en");
-  const [lightMode, setLightMode] = useState(true);
+  const [lightMode, setLightMode] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState<ProjectCategory | "all">("all");
   const [certificateFilter, setCertificateFilter] = useState<CertificateCategory | "all">("all");
@@ -65,7 +65,7 @@ function Index() {
   useEffect(() => {
     try {
       const savedLanguage = window.localStorage.getItem("portfolio_lang");
-      const savedTheme = window.localStorage.getItem("portfolio_theme_editorial");
+      const savedTheme = window.localStorage.getItem("portfolio_theme_editorial_v2");
       if (savedLanguage === "ar" || savedLanguage === "en") setLanguage(savedLanguage);
       if (savedTheme === "light" || savedTheme === "dark") setLightMode(savedTheme === "light");
     } catch {
@@ -80,7 +80,7 @@ function Index() {
     if (!preferencesReady) return;
     try {
       window.localStorage.setItem("portfolio_lang", language);
-      window.localStorage.setItem("portfolio_theme_editorial", lightMode ? "light" : "dark");
+      window.localStorage.setItem("portfolio_theme_editorial_v2", lightMode ? "light" : "dark");
     } catch {
       // The selected preference still applies for this visit.
     }
