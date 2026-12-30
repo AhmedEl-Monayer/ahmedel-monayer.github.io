@@ -234,6 +234,8 @@ body {
 }
 
 .portrait-stage img {
+  position: relative;
+  z-index: 1;
   width: clamp(270px, 36vw, 460px);
   max-width: 126%;
   height: auto;
@@ -241,6 +243,64 @@ body {
   object-position: center bottom;
   filter: drop-shadow(0 5px 0 color-mix(in oklab, var(--foreground) 13%, transparent));
   transform: translateY(3%);
+}
+
+.cursor-spotlight {
+  position: fixed;
+  z-index: 35;
+  top: var(--cursor-y, -100vh);
+  left: var(--cursor-x, -100vw);
+  width: min(28rem, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--accent) 15%, transparent),
+    color-mix(in oklab, var(--accent) 6%, transparent) 35%,
+    transparent 70%
+  );
+  opacity: var(--cursor-spotlight-opacity, 0);
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  transition: opacity 180ms ease;
+  will-change: transform;
+}
+
+.portrait-stage::before {
+  position: absolute;
+  z-index: 0;
+  inset: 12% 8% 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in oklab, var(--accent) 24%, transparent),
+    transparent 68%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.88);
+  transition:
+    opacity 350ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait-stage img {
+  transition:
+    filter 350ms ease,
+    scale 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portrait-stage:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .portrait-stage:hover img {
+    filter: drop-shadow(0 12px 18px color-mix(in oklab, var(--accent) 32%, transparent));
+    scale: 1.035;
+  }
 }
 
 .portrait-stamp,
@@ -691,6 +751,8 @@ main article:hover { transform: translateY(-3px); }
   .side-drawer, .drawer-link, .drawer-backdrop, .reveal { transition: none; }
   .reveal { opacity: 1; transform: none; }
   .portrait-stage img, .hero-intro > *, .hero-facts { animation: none; }
+  .portrait-stage::before, .portrait-stage img { transition: none; }
+  .portrait-stage:hover img { scale: 1; }
 }
 
 /* Intro screen */

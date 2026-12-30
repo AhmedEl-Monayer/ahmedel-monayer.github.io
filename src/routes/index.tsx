@@ -87,6 +87,33 @@ function Index() {
   }, [language, lightMode, preferencesReady]);
 
   useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const root = document.documentElement;
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      root.style.setProperty("--cursor-x", `${event.clientX}px`);
+      root.style.setProperty("--cursor-y", `${event.clientY}px`);
+      root.style.setProperty("--cursor-spotlight-opacity", "1");
+    };
+    const onPointerLeave = (event: PointerEvent) => {
+      if (event.relatedTarget === null) {
+        root.style.setProperty("--cursor-spotlight-opacity", "0");
+      }
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerout", onPointerLeave, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerout", onPointerLeave);
+      root.style.removeProperty("--cursor-x");
+      root.style.removeProperty("--cursor-y");
+      root.style.removeProperty("--cursor-spotlight-opacity");
+    };
+  }, []);
+
+  useEffect(() => {
     if (!copied) return;
     const timer = window.setTimeout(() => setCopied(false), 2400);
     return () => window.clearTimeout(timer);
@@ -155,6 +182,7 @@ function Index() {
 
   return (
     <div className={`portfolio-page${lightMode ? "" : " dark-mode"}`}>
+      <div className="cursor-spotlight" aria-hidden="true" />
       {!introDone && (
         <div className="intro-screen" onClick={() => setIntroDone(true)} role="presentation">
           <div className="intro-inner">
