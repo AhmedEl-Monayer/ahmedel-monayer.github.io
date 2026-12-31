@@ -236,9 +236,9 @@ body {
 .portrait-stage img {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 460px;
-  height: 405px;
+  width: clamp(270px, 36vw, 460px);
+  max-width: 126%;
+  height: auto;
   object-fit: contain;
   object-position: center bottom;
   filter: drop-shadow(0 5px 0 color-mix(in oklab, var(--foreground) 13%, transparent));
@@ -678,7 +678,6 @@ body {
   .portrait-stage img {
     width: 100%;
     max-width: 300px;
-    height: 320px;
     margin-inline: auto;
   }
   .portrait-credit { font-size: 0.6rem; }
