@@ -215,7 +215,7 @@ body {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(210px, 0.86fr) minmax(290px, 1.25fr) minmax(175px, 0.72fr);
+  grid-template-columns: minmax(210px, 0.82fr) minmax(420px, 1.65fr) minmax(175px, 0.53fr);
   grid-template-rows: minmax(405px, auto) auto;
   gap: 20px 24px;
   padding: 28px 25px 22px;
@@ -352,7 +352,7 @@ body {
 .hero-name {
   margin-top: 0.12em;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 5.2vw, 6.4rem);
+  font-size: clamp(3.2rem, 4.8vw, 5.8rem);
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 0.84;
