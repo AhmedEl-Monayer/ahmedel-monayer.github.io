@@ -236,9 +236,9 @@ body {
 .portrait-stage img {
   position: relative;
   z-index: 1;
-  width: clamp(270px, 36vw, 460px);
-  max-width: 126%;
-  height: auto;
+  width: 100%;
+  max-width: 460px;
+  height: 405px;
   object-fit: contain;
   object-position: center bottom;
   filter: drop-shadow(0 5px 0 color-mix(in oklab, var(--foreground) 13%, transparent));
@@ -675,7 +675,12 @@ body {
   .portfolio-shell { width: min(100% - 28px, 600px); }
   .hero-grid { grid-template-columns: 1fr; gap: 22px; padding: 22px 18px 20px; }
   .portrait-stage { justify-self: center; width: 100%; max-width: 320px; min-height: 0; }
-  .portrait-stage img { width: 100%; max-width: 300px; margin-inline: auto; }
+  .portrait-stage img {
+    width: 100%;
+    max-width: 300px;
+    height: 320px;
+    margin-inline: auto;
+  }
   .portrait-credit { font-size: 0.6rem; }
   .hero-intro { text-align: start; }
   .hero-hello { font-size: 1.5rem; }
