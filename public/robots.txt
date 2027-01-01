@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://ahmedel-monayer.github.io/el-monayer-portfolio/sitemap.xml
